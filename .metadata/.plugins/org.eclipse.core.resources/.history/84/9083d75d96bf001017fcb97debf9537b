@@ -1,0 +1,5 @@
+package com.social.app.config;
+
+public class UserDetailsServiceImpl {
+
+}

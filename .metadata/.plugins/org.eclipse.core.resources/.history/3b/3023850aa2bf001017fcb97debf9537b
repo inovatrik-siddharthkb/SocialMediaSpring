@@ -1,0 +1,27 @@
+package com.social.app.config;
+
+import java.util.Collections;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+import com.social.app.model.User;
+import com.social.app.repository.UserRepository;
+
+public class UserDetailsServiceImpl implements UserDetailsService
+{
+	@Autowired
+	private UserRepository userRepo;
+	
+	@Override
+	public UserDetails loadUserbyUsername(String username) throws UsernameNotFoundException
+	{
+		User u = userRepo.findByUsername(username)
+				.orElseThrow(() -> new UsernameNotFoundException("Not found: " + username));
+		
+		return new org.springframework.security.core.userdetails.User(u.getUsername(), u.getPassowrd(), 
+				Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + u.getRole().name())));
+	}
+}

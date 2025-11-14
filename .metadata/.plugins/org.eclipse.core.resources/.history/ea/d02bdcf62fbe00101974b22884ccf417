@@ -1,0 +1,14 @@
+server.port=7000
+
+spring.application.name=SocialApp
+
+spring.datasource.url=jdbc:mySql://localhost:3306/social_media_db
+spring.datasource.username=root
+spring.datasource.password=
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+app.jwt.secret=qwertyuioplkjhgfd!azcvbnnmnbgtrfdf
+
+app.media.upload-dir=media-uploads

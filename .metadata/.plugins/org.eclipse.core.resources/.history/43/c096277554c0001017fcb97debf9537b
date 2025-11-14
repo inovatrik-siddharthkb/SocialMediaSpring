@@ -1,0 +1,5 @@
+package com.social.app.controller;
+
+public class PostController {
+
+}
